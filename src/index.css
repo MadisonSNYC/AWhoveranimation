@@ -1,0 +1,9 @@
+@import 'tailwindcss';
+
+.ch-grid {
+  background-image:
+    linear-gradient(var(--grid-stroke) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-stroke) 1px, transparent 1px);
+  background-size: var(--cell) var(--cell), var(--cell) var(--cell);
+  background-position: center center;
+}

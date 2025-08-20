@@ -1,0 +1,29 @@
+.ch-grid {
+  background-image:
+    linear-gradient(var(--grid-stroke) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-stroke) 1px, transparent 1px);
+  background-size: var(--cell) var(--cell), var(--cell) var(--cell);
+  background-position: center center;
+}
+.ch-grid-square{
+  background-image:
+    linear-gradient(var(--grid-stroke) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-stroke) 1px, transparent 1px);
+  background-size: var(--cell) var(--cell), var(--cell) var(--cell);
+  background-position: center center;
+}
+.ch-grid-iso{
+  background-image:
+    linear-gradient(60deg, var(--grid-stroke) 1px, transparent 1px),
+    linear-gradient(120deg, var(--grid-stroke) 1px, transparent 1px),
+    linear-gradient(0deg, var(--grid-stroke) 1px, transparent 1px);
+  background-size: var(--cell) var(--cell), var(--cell) var(--cell), var(--cell) var(--cell);
+  background-position: center center;
+}
+.ch-grid-polar{
+  background-image:
+    radial-gradient(circle at center, var(--grid-stroke) 1px, transparent 1px),
+    conic-gradient(from 0deg, var(--grid-stroke) 0deg 1deg, transparent 1deg 15deg);
+  background-size: var(--cell) var(--cell), calc(var(--cell)*3) calc(var(--cell)*3);
+  background-position: center center;
+}

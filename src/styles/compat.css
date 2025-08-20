@@ -1,0 +1,7 @@
+/* 3D transform safety for Safari/WebKit */
+.preserve-3d {
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  -webkit-transform-style: preserve-3d;
+  -webkit-backface-visibility: hidden;
+}

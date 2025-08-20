@@ -1,0 +1,58 @@
+/* Focus modes (use var(--ch-accent)) */
+.ch-focus-outline:focus-visible {
+  outline: 2px solid var(--ch-accent);
+  outline-offset: 2px;
+}
+.ch-focus-ring:focus-visible {
+  /* tailwind ring is OK, but we provide a fallback glow too */
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ch-accent) 50%, transparent);
+}
+.ch-focus-glow:focus-visible {
+  box-shadow:
+    0 0 0 2px color-mix(in srgb, var(--ch-accent) 35%, transparent),
+    0 8px 24px color-mix(in srgb, var(--ch-accent) 28%, transparent);
+}
+
+/* Circle shadows (static, not per-frame) */
+.ch-shadow-soft {
+  box-shadow: 0 10px 24px rgba(0,0,0,0.25);
+}
+.ch-shadow-glow {
+  box-shadow:
+    0 0 0 2px color-mix(in srgb, var(--ch-accent) 30%, transparent),
+    0 16px 48px color-mix(in srgb, var(--ch-accent) 22%, transparent);
+}
+
+/* Sheen overlay (position/rotate via transform) */
+.ch-sheen {
+  pointer-events: none;
+  position: absolute; inset: 0;
+  mix-blend-mode: screen;
+  opacity: 0.0;
+}
+.ch-sheen::before{
+  content:"";
+  position:absolute; inset:-20%;
+  background: radial-gradient(ellipse at center, rgba(255,255,255,0.35) 0%, rgba(255,255,255,0.05) 40%, transparent 60%);
+  transform: rotate(0deg);
+}
+
+/* Halo rings container (two circles scale/fade) */
+.ch-halo { pointer-events:none; position:absolute; inset:0; }
+.ch-halo .ring{
+  position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+  width: 100%; height: 100%; border-radius: 9999px;
+  /* opacity driven by box-shadow alpha; leave element opacity alone */
+}
+
+/* Lens overlay (small circular sublayer with grid) */
+.ch-lens {
+  position: absolute;
+  inset: 0;                 /* fill the button */
+  border-radius: inherit;   /* exactly the circle */
+  overflow: hidden;         /* clip any internal effect */
+  pointer-events: none;
+  will-change: transform;
+}
+.ch-halo, .ch-sheen, .ch-lens { z-index: 1; }
+button > span, button > div, button > svg, button > .label { z-index: 2; }
